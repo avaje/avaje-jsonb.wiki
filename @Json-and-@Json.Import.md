@@ -1,0 +1,103 @@
+## @Json
+
+Put `@Json` on types that we want to serialize to/from json.
+
+##### Example
+```java
+@Json
+public class Customer {
+ ...
+}
+```
+
+Types with `@Json` are picked up by `avaje-jsonb-generator` at compile time and a JsonAdapter
+ is generated as java source code typically in `target/generated-sources/annotations`.
+
+### Constructors
+
+The types can be a `record` or `class` and have constructors. When types do not have a default 
+constructor (e.g. `record` types) then the generated code will use the constructor. Fields 
+in the constructor do not need or use setter methods.
+
+##### Example record - all fields set via constructor
+```java
+@Json
+public record Address (String street, String suburb, City city) { }
+```
+All the fields of `record` types are set via constructor - no setters here.
+
+When a class has a constructor like the City example below, then fields in 
+the constructor do not need or use a setter method. We only need a setter method
+for fields that are not in the constructor.
+
+##### Example class with constructor
+```java
+@Json
+public class City {
+  UUID id;
+  String name;
+  String zone;
+
+  public City(UUID id, String name) {
+    this.id = id;
+    this.name = name;
+  }
+  
+  public setZone(String zone) {
+    this.zone = zone;
+  }
+  // plus getters ...
+}
+```
+In the example above the `id` and `name` fields are set via constructor and only `zone` is set via setter method.
+
+### Setter methods
+
+Fields that are not set via the constructor need to have a setter methods. 
+There are 4 styles of setter methods that `avaje-jsonb-generator` will find.
+
+##### Examples of setter methods
+```java
+// traditional setter
+public void setSuburb(String suburb) {
+  this.suburb = suburb;
+}
+```
+
+```java
+// accessor style setter
+public void suburb(String suburb) {
+  this.suburb = suburb;
+}
+```
+
+```java
+// fluid traditional setter
+public Address setSuburb(String suburb) {
+  this.suburb = suburb;
+  return this;
+}
+```
+
+
+```java
+// fluid accessor style setter
+public Address suburb(String suburb) {
+  this.suburb = suburb;
+  return this;
+}
+```
+
+
+## @Json.Import 
+
+When we are unable to or do not wish to put `@Json` on the types we can use `@Json.Import`.
+
+We can put `@Json.Import` on a package or type and specify the types to generate a JsonAdapter for.
+
+##### Example
+```java
+@Json.Import({Customer.class, Address.class, Order.class})
+package org.example;
+```
+
