@@ -89,21 +89,12 @@ public Address suburb(String suburb) {
 ```
 
 
-## @Json.Import 
-
-When we are unable to or do not wish to put `@Json` on the types we can use `@Json.Import`.
-
-We can put `@Json.Import` on a package or type and specify the types to generate a JsonAdapter for.
-
-**Example**
-```java
-@Json.Import({Customer.class, Address.class, Order.class})
-package org.example;
-```
-
-## Naming convention
+### Naming convention
 
 We can specify a naming convention via the `naming` attribute of `@Json`.
+This naming convention translates field names to json property names.
+The result of changing the naming convention can be seen in the generated 
+JsonAdapter code.
 
 **Example**
 
@@ -127,6 +118,19 @@ The Naming options are below with the default of `Match`.
     UpperUnderscore,
     UpperSpace
   }
+```
+
+
+## @Json.Import 
+
+When we are unable to or do not wish to put `@Json` on the types we can use `@Json.Import`.
+
+We can put `@Json.Import` on a package or type and specify the types to generate a JsonAdapter for.
+
+**Example**
+```java
+@Json.Import({Customer.class, Address.class, Order.class})
+package org.example;
 ```
 
 ## @Json.Property
