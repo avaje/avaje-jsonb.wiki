@@ -21,6 +21,8 @@ Add `avaje-jsonb-generator` annotation processor as provided scope dependency.
 </dependency>
 ```
 
+## maven-compiler-plugin
+
 If annotation processors are already specified via `build / plugins / plugin / maven-compiler-plugin` 
 then instead of adding `avaje-jsonb-generator` as a provided scope dependency we should instead add
 it to the configuration of `maven-compiler-plugin` like:
