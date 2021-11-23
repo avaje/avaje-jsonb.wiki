@@ -101,3 +101,96 @@ We can put `@Json.Import` on a package or type and specify the types to generate
 package org.example;
 ```
 
+## Naming convention
+
+We can specify a naming convention via the `naming` attribute of `@Json`.
+
+**Example**
+
+```java
+@Json(naming = LowerHyphen)
+public class Customer {
+...
+}
+```
+
+The Naming options are below with the default of `Match`.
+
+```java
+  enum Naming {
+    Match,
+    LowerHyphen,
+    LowerUnderscore,
+    LowerSpace,
+    UpperCamel,
+    UpperHyphen,
+    UpperUnderscore,
+    UpperSpace
+  }
+```
+
+## @Json.Property
+
+We can override the json property name using `@Json.Property`
+
+**Example**
+```java
+@Json.Property("Some Other Name")
+```
+
+
+## @Json.Ignore
+
+We can exclude a field from json serialisation using `@Json.Ignore`
+
+**Example - Exclude from both serialization and de-serialization**
+```java
+  @Json.Ignore
+  private String mySecret;
+```
+
+**Example - Exclude from de-serialization only**
+```java
+  @Json.Ignore(serialize = true)
+  private String mySecret2;
+```
+
+**Example - Exclude from serialization only**
+```java
+  @Json.Ignore(deserialize = true)
+  private String mySecret3;
+```
+
+## @Json.Unmapped
+
+We can use `@Json.Unmapped` to collect unmapped json during de-serialization and 
+include it in serialization.
+
+The `@Json.Unmapped` annotation must be on a field of type `Map<String,Object>`
+
+**Example unmapped**
+```java
+  @Json.Unmapped
+  Map<String,Object> unmapped
+```
+
+## @Json.Subtype
+
+For mapping polymorphic types we specify on the parent type a `@Json.Subtype` for each 
+concrete sub-type that can represent that type.
+
+**Example**
+```java
+@Json
+@Json.SubType(type = Car.class, name = "CAR")
+@Json.SubType(type = Truck.class, name = "TRUCK")
+public abstract class Vehicle {
+ ...
+```
+
+Note that there is a current limitation that polymorphic types do not yet support "Json Views".
+
+
+
+
+
