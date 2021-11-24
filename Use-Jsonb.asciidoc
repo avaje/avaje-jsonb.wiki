@@ -14,7 +14,7 @@ These are service loaded when jsonb is created.
 We obtain a `JsonType<T>` for the given type that we want and then use that to serialise
 to json content or de-serialise from json content.
 
-**Example toJson()**
+__Example toJson()__
 ```java
 JsonType<Customer> customerType = jsonb.type(Customer.class);
 
@@ -23,7 +23,7 @@ String asJson = customerType.toJson(customer);
 ```
 
 
-**Example fromJson()**
+__Example fromJson()__
 ```java
 JsonType<Customer> customerType = jsonb.type(Customer.class);
 
@@ -53,20 +53,20 @@ JsonType<List<String>> listOfStringType = jsonb.type(listOfString);
 `Types` provides methods to build java reflect Type that is used to 
 obtain a `JsonType<T>`.
 
-**Example Types.listOf()**
+__Example Types.listOf()__
 ```java
 Type listOfString = Types.listOf(String.class);
 JsonType<List<String>> listOfStringType = jsonb.type(listOfString);
 ``` 
 
-**Example Types.mapOf()**
+__Example Types.mapOf()__
 ```java
 Type mapType = Types.mapOf(Integer.class);
 JsonType<Map<String,Integer>> adapter = jsonb.type(mapType);
 ``` 
 
 
-**Example Types.newParameterizedType()**
+__Example Types.newParameterizedType()__
 ```java
 
 ParameterizedType mapType = Types.newParameterizedType(Map.class, String.class, Integer.class);
