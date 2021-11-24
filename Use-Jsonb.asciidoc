@@ -1,0 +1,75 @@
+## Build Jsonb
+
+We can create a Jsonb instance with default configuration via:
+
+```java
+Jsonb jsonb = Jsonb.newBuilder().build();
+```
+
+Generally we do not need to explicitly register any of the generated JsonAdapters. 
+These are service loaded when jsonb is created.
+
+## JsonType
+
+We obtain a `JsonType<T>` for the given type that we want and then use that to serialise
+to json content or de-serialise from json content.
+
+**Example toJson()**
+```java
+JsonType<Customer> customerType = jsonb.type(Customer.class);
+
+Customer customer = ...;
+String asJson = customerType.toJson(customer);
+```
+
+
+**Example fromJson()**
+```java
+JsonType<Customer> customerType = jsonb.type(Customer.class);
+
+String jsonContent = ...;
+Customer customer = customerType.fromJson(jsonContent);
+```
+
+### list(), set(), map()
+
+`JsonType<T>` has helper methods to access related types using `list()`, `set()`, `map()`.
+
+```java
+JsonType<Customer> customerType = jsonb.type(Customer.class);
+
+// obtain a related list type
+JsonType<List<Customer>> customerListType = customerType.list();
+```
+These are convenience methods and we can achieve the same thing by using `Types`.
+
+```java
+Type listOfString = Types.listOf(String.class);
+JsonType<List<String>> listOfStringType = jsonb.type(listOfString);
+```
+
+## Types
+
+`Types` provides methods to build java reflect Type that is used to 
+obtain a `JsonType<T>`.
+
+**Example Types.listOf()**
+```java
+Type listOfString = Types.listOf(String.class);
+JsonType<List<String>> listOfStringType = jsonb.type(listOfString);
+``` 
+
+**Example Types.mapOf()**
+```java
+Type mapType = Types.mapOf(Integer.class);
+JsonType<Map<String,Integer>> adapter = jsonb.type(mapType);
+``` 
+
+
+**Example Types.newParameterizedType()**
+```java
+
+ParameterizedType mapType = Types.newParameterizedType(Map.class, String.class, Integer.class);
+JsonType<Map<String,Integer>> adapter = jsonb.type(mapType);
+``` 
+
