@@ -14,7 +14,7 @@ These are service loaded when jsonb is created.
 We obtain a `JsonType<T>` for the given type that we want and then use that to serialise
 to json content or de-serialise from json content.
 
-__Example toJson()__
+### toJson()
 ```java
 JsonType<Customer> customerType = jsonb.type(Customer.class);
 
@@ -23,12 +23,54 @@ String asJson = customerType.toJson(customer);
 ```
 
 
-__Example fromJson()__
+### fromJson()
 ```java
 JsonType<Customer> customerType = jsonb.type(Customer.class);
 
 String jsonContent = ...;
 Customer customer = customerType.fromJson(jsonContent);
+```
+
+### fromObject()
+
+Used to convert from "object form" where json objects are of type `Map<String,Object>`
+and json arrays are `Collection<?>`.
+
+__Example__
+```java
+    Map<String,Object> customerMap = new LinkedHashMap<>();
+    customerMap.put("id", 42L);
+    customerMap.put("name", "foo");
+    customerMap.put("whenCreated", now);
+
+    // nested collection
+    Set<Map<String,Object>> contactMaps = ...
+    customerMap.put("contacts", contactMaps);
+
+    Customer customer = jsonb.type(Customer.class).fromObject(customerMap);
+```
+
+### view()
+
+Provides the ability to specify specific properties to include in json serialisation.
+
+__Examples__
+```java
+JsonView<Customer> customerJsonView = jsonb.type(Customer.class).view("(id, name)");
+
+Customer customer = ...;
+
+// only contains id and name properties
+String asJson = customerJsonView.toJson(customer);
+```
+
+
+```java
+JsonView<Customer> customerJsonView = 
+  jsonb
+    .type(Customer.class)
+    .view("(id, name, billingAddress(street), contacts(id, lastName))");
+
 ```
 
 ### list(), set(), map()
