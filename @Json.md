@@ -192,6 +192,15 @@ public abstract class Vehicle {
  ...
 ```
 
+By default the "type property" that specifies the type in json is `@type`.
+Use `@Json(typeProperty=...)` to specify the name of the type property.
+
+```java
+@Json(typeProperty = "dtype")
+@Json.SubType(type = Cat.class)
+@Json.SubType(type = Dog.class)
+public interface Animal {
+```
 Note that there is a current limitation that polymorphic types do not yet support "Json Views".
 
 
