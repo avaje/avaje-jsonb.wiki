@@ -188,7 +188,7 @@ it will be treated as json int and otherwise be treated as json string values.
 In the example below the values used in the json content is `"one value"` and `"two value"`
 rather than the usual `"ONE"` and `"TWO"`. 
 
-__Example unmapped__
+__Example__
 ```java
 public enum MyEnum {
 
@@ -196,12 +196,36 @@ public enum MyEnum {
   TWO("two value");
 
   final String val;
+
   MyEnum(String val) {
     this.val = val;
   }
 
   @Json.Value
   public String value() {
+    return val;
+  }
+}
+```
+
+__Example using int values__
+
+In this example the method has a return type of `int` and is treated as json int.
+
+```java
+public enum MyOtherEnum {
+
+  ONE(42),
+  TWO(43);
+
+  final int val;
+
+  MyOtherEnum(int val) {
+    this.val = val;
+  }
+
+  @Json.Value
+  public int toJsonValue() {
     return val;
   }
 }
