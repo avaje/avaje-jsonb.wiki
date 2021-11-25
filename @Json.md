@@ -182,10 +182,11 @@ __Example unmapped__
 ## @Json.Value
 
 We can use `@Json.Value` on Enum types to specify a method that provides the values
-that will be used to serialise to/from json.
+that will be used to serialise to/from json. If the method returns a `int` type then
+it will be treated as json int and otherwise be treated as json string values.
 
 In the example below the values used in the json content is `"one value"` and `"two value"`
-rather than the usual `"ONE"` and `"TWO"`.
+rather than the usual `"ONE"` and `"TWO"`. 
 
 __Example unmapped__
 ```java
