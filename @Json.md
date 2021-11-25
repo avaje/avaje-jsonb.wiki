@@ -2,7 +2,7 @@
 
 Put `@Json` on types that we want to serialize to/from json.
 
-__Example__
+_Example_
 ```java
 @Json
 public class Customer {
@@ -19,7 +19,7 @@ The types can be a `record` or `class` and have constructors. When types do not 
 constructor (e.g. `record` types) then the generated code will use the constructor. Fields 
 in the constructor do not need or use setter methods.
 
-__Example record - all fields set via constructor__
+_Example record - all fields set via constructor_
 ```java
 @Json
 public record Address (String street, String suburb, City city) { }
@@ -30,7 +30,7 @@ When a class has a constructor like the City example below, then fields in
 the constructor do not need or use a setter method. We only need a setter method
 for fields that are not in the constructor.
 
-__Example class with constructor__
+_Example class with constructor_
 ```java
 @Json
 public class City {
@@ -56,7 +56,7 @@ In the example above the `id` and `name` fields are set via constructor and only
 Fields that are not set via the constructor need to have a setter methods. 
 There are 4 styles of setter methods that `avaje-jsonb-generator` will find.
 
-__Examples of setter methods__
+_Examples of setter methods_
 ```java
 // traditional setter
 public void setSuburb(String suburb) {
@@ -96,7 +96,7 @@ This naming convention translates field names to json property names.
 The result of changing the naming convention can be seen in the generated 
 JsonAdapter code.
 
-__Example__
+_Example_
 
 ```java
 @Json(naming = LowerHyphen)
@@ -127,7 +127,7 @@ When we are unable to or do not wish to put `@Json` on the types we can use `@Js
 
 We can put `@Json.Import` on a package or type and specify the types to generate a JsonAdapter for.
 
-__Example__
+_Example_
 ```java
 @Json.Import({Customer.class, Address.class, Order.class})
 package org.example;
@@ -137,7 +137,7 @@ package org.example;
 
 We can override the json property name using `@Json.Property`
 
-__Example__
+_Example_
 ```java
 @Json.Property("Some Other Name")
 ```
@@ -147,19 +147,19 @@ __Example__
 
 We can exclude a field from json serialisation using `@Json.Ignore`
 
-__Example - Exclude from both serialization and de-serialization__
+_Example - Exclude from both serialization and de-serialization_
 ```java
   @Json.Ignore
   private String mySecret;
 ```
 
-__Example - Exclude from de-serialization only__
+_Example - Exclude from de-serialization only_
 ```java
   @Json.Ignore(serialize = true)
   private String mySecret2;
 ```
 
-__Example - Exclude from serialization only__
+_Example - Exclude from serialization only_
 ```java
   @Json.Ignore(deserialize = true)
   private String mySecret3;
@@ -172,7 +172,7 @@ include it in serialization.
 
 The `@Json.Unmapped` annotation must be on a field of type `Map<String,Object>`
 
-__Example unmapped__
+_Example unmapped_
 ```java
   @Json.Unmapped
   Map<String,Object> unmapped
@@ -188,7 +188,7 @@ it will be treated as json int and otherwise be treated as json string values.
 In the example below the values used in the json content is `"one value"` and `"two value"`
 rather than the usual `"ONE"` and `"TWO"`. 
 
-__Example__
+_Example_
 ```java
 public enum MyEnum {
 
@@ -208,7 +208,7 @@ public enum MyEnum {
 }
 ```
 
-__Example using int values__
+_Example using int values_
 
 In this example the method has a return type of `int` and is treated as json int.
 
@@ -236,7 +236,7 @@ public enum MyOtherEnum {
 For mapping polymorphic types we specify on the parent type a `@Json.Subtype` for each 
 concrete sub-type that can represent that type.
 
-__Example__
+_Example_
 ```java
 @Json
 @Json.SubType(type = Car.class, name = "CAR")
