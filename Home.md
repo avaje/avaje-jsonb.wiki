@@ -6,7 +6,7 @@ Add dependency for `avaje-jsonb`
 <dependency>
   <groupId>io.avaje</groupId>
   <artifactId>avaje-jsonb</artifactId>
-  <version>0.5</version>
+  <version>0.8</version>
 </dependency>
 ```
 
@@ -16,7 +16,7 @@ Add `avaje-jsonb-generator` annotation processor as provided scope dependency.
 <dependency>
   <groupId>io.avaje</groupId>
   <artifactId>avaje-jsonb-generator</artifactId>
-  <version>0.5</version>
+  <version>0.8</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -36,7 +36,7 @@ it to the configuration of `maven-compiler-plugin` like:
       <path>
         <groupId>io.avaje</groupId>
         <artifactId>avaje-jsonb-generator</artifactId>
-        <version>0.5</version>
+        <version>0.8</version>
       </path>
       <path>
           ... other annotation processor ...
