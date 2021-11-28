@@ -92,6 +92,9 @@ JsonView<Customer> customerJsonView =
     .view("(id, name, billingAddress(street), contacts(id, lastName))");
 
 ```
+The json view syntax is very similar to that of https://www.slideshare.net/linkedin/building-consistent-restful-apis-in-a-highperformance-environment[LinkedIn Restful API] as presented at Java One in 2009.
+
+
 
 ### list(), set(), map()
 
